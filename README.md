@@ -83,3 +83,24 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution guidelines.
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
+
+## Additional Analysis Scripts
+
+### Pod Error Analysis (AAP 2.6+)
+
+For detailed HTTP error (500/502/503/504) and latency analysis across all namespaces:
+
+```bash
+# Analyze all namespaces for errors and latency
+python3 scripts/analyze_pod_errors.py /path/to/must-gather/
+
+# Show only HTTP errors
+python3 scripts/analyze_pod_errors.py /path/to/must-gather/ --errors-only
+
+# Filter by namespace and time
+python3 scripts/analyze_pod_errors.py /path/to/must-gather/ \
+  --namespace my-aap-namespace \
+  --start "2026-02-20 11:00:00"
+```
+
+See [Pod Error Analysis Documentation](./docs/pod-error-analysis.md) for detailed usage.
